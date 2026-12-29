@@ -18,13 +18,8 @@ else
   xrandr --output $DISP --brightness 1
 fi
 
-for i in {0..10}; do
-  xdotool search --desktop $i --name '^OBS .+$' windowactivate --sync key alt+shift+$1
-  if [ $? -eq 0 ]; then
-    echo "Found OBS at desktop $i"
-    break
-  fi
-done
+# Send OBS its alt+shift+N scene hotkey over obs-websocket (xdotool can't reach it on Wayland)
+$HOME/bin/obs_hotkey.py $1
 
 if [[ $1 == @($CAMERA|$SCREEN_SHARE|$NEWS) ]]; then
   lcli on
